@@ -1,9 +1,5 @@
 # Netlify Headers for Performance Optimization
 
-# Enable compression (gzip/brotli)
-* Content-Encoding: gzip
-* Vary: Accept-Encoding
-
 # Cache static assets aggressively
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -21,16 +17,24 @@
   Cache-Control: public, max-age=604800
 
 # Cache web fonts
-/*.webp
-  Cache-Control: public, max-age=31536000, immutable
 /*.woff
   Cache-Control: public, max-age=31536000, immutable
 /*.woff2
   Cache-Control: public, max-age=31536000, immutable
 
+# Cache WebP images
+/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
 # HTML files - shorter cache for updates
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# Security headers for all pages
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 
 # Disable indexing for build artifacts
 /.DS_Store
