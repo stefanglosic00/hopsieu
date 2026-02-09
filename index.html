@@ -192,16 +192,134 @@
         .story-content { flex: 1; }
         .story-text { font-size: 1.1rem; line-height: 1.8; color: #555; }
 
-        .schedule-section { background-color: #E8F5E9; overflow: hidden; }
-        .timeline { max-width: 800px; margin: 0 auto; position: relative; }
-        .timeline::before {
-            content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px;
-            background: var(--grass-green); border-radius: 10px; transform: translateX(-50%);
+        /* --- STABLE HORIZONTAL TIMELINE --- */
+        .schedule-section {
+            background-color: #f9fbf9;
+            padding: 100px 20px;
+            overflow: hidden;
         }
-        .timeline-item { display: flex; align-items: center; justify-content: center; gap: 28px; margin-bottom: 50px; }
-        .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
-        .time-bubble { width: 100px; flex: 0 0 100px; background: var(--carrot-orange); color: white; padding: 10px; text-align: center; border-radius: 30px; z-index: 2; font-family: 'Fredoka', sans-serif; }
-        .event-card { width: calc(50% - 90px); max-width: 340px; background: white; padding: 20px; border-radius: 15px; }
+
+        .timeline-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            /* This height ensures cards have space above and below the line */
+            min-height: 450px; 
+        }
+
+        /* The horizontal line that stays in the background */
+        .timeline-main-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: #e0eadd;
+            border-radius: 10px;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .timeline-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            /* This centers the "Connector Dot" on the main line */
+            justify-content: center; 
+        }
+
+        /* The Card */
+        .step-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.02);
+            position: absolute;
+        }
+
+        .step-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--dark-earth);
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* The Time Bubble */
+        .step-time {
+            background: var(--carrot-orange);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            position: absolute;
+        }
+
+        /* The Dot on the line */
+        .step-dot {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 5px solid var(--grass-green);
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        /* --- STAGGER LOGIC --- */
+
+        /* Odd steps: Card TOP, Time BOTTOM */
+        .timeline-step:nth-child(odd) .step-card { bottom: 55%; }
+        .timeline-step:nth-child(odd) .step-time { top: 55%; }
+
+        /* Even steps: Time TOP, Card BOTTOM */
+        .timeline-step:nth-child(even) .step-time { bottom: 55%; }
+        .timeline-step:nth-child(even) .step-card { top: 55%; }
+
+
+        /* Mobile: Stack vertically */
+        @media (max-width: 991px) {
+            .timeline-container {
+                flex-direction: column;
+                min-height: auto;
+                gap: 50px;
+                align-items: flex-start;
+                padding-left: 40px;
+            }
+            .timeline-main-line {
+                width: 8px;
+                height: 100%;
+                left: 20px;
+                top: 0;
+                transform: none;
+            }
+            .timeline-step {
+                flex-direction: row !important;
+                justify-content: flex-start;
+                width: 100%;
+            }
+            .step-card, .step-time {
+                position: static;
+                transform: none !important;
+                margin: 10px;
+            }
+            .step-dot {
+                position: absolute;
+                left: -30px;
+            }
+        }
 
         .activities-section { background-color: var(--cream); }
         .cards-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
@@ -213,12 +331,10 @@
         }
         .activity-card img { width: 100%; height: 200px; object-fit: cover; border-bottom: 5px solid var(--carrot-light); }
         
-        .event-card,
         .activity-card{
             position: relative;
         }
         
-        .event-card::after,
         .activity-card::after{
             content: "Hop și Eu";
             position: absolute;
@@ -289,30 +405,6 @@
             .book-container { flex-direction: column; }
             .story-image { width: 100%; transform: rotate(0deg); }
             
-            .timeline::before { left: 20px; transform: translateX(0); }
-            .timeline-item {
-                display: grid !important;
-                grid-template-columns: 86px 1fr;
-                column-gap: 14px;
-                align-items: center;
-                margin-left: 0;
-                padding-left: 8px;
-            }
-            .time-bubble {
-                width: 74px;
-                height: 42px;
-                padding: 0;
-                border-radius: 999px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 0.95rem;
-                line-height: 1;
-                justify-self: start;
-                margin-left: -7px;
-            }
-            .event-card { width: 100%; max-width: 100%; margin-top: 0; }
-
             /* Improved Mobile Menu - Full Screen Animated */
             .hamburger { display: block; }
             .nav-links {
@@ -440,7 +532,7 @@
         <h1 class="hero-title">Sărim împreună <br> spre cunoaștere!</h1>
         <p class="hero-subtitle">O lume de poveste pentru copilul tău</p>
         
-        <a href="#contact" class="cta-btn">Hai la Joacă!</a>
+        <a href="#contact" class="cta-btn">Hai la joacă!</a>
 
         <div class="hero-gallery">
             <img src="optimized/hero/hero1.webp" class="gallery-card is-top" id="img1" alt="Kids Playing 1" width="500" height="350" decoding="async">
@@ -456,7 +548,7 @@
                 <img loading="lazy" decoding="async" src="optimized/povesteanoastra.webp" alt="Echipa Hop si Eu">
             </div>
             <div class="story-content">
-                <h2 class="section-title" style="text-align: left;">Povestea Noastră</h2>
+                <h2 class="section-title" style="text-align: left;">Povestea noastră</h2>
                 <p class="story-text">
                     La <strong>Hop și Eu</strong>, fiecare zi este o aventură. Într-o lume tot mai grăbită, noi oferim răbdare. Suntem un centru educațional unde temele se fac cu calm, iar joaca este luată în serios.
                     <br><br>
@@ -467,33 +559,43 @@
     </section>
 
     <section class="schedule-section" id="schedule">
-        <h2 class="section-title">O zi în Vizuina Noastră</h2>
-        <div class="timeline">
-            <div class="timeline-item reveal-side">
-                <div class="time-bubble">08:00</div>
-                <div class="event-card">
+        <h2 class="section-title">O zi în vizuina noastră</h2>
+        
+        <div class="timeline-container">
+            <div class="timeline-main-line"></div>
+
+            <div class="timeline-step reveal-up">
+                <div class="step-card">
                     <h3>Primirea</h3>
                     <p>Sosirea copiilor, salutul de dimineață și acomodarea.</p>
                 </div>
+                <div class="step-dot"></div>
+                <div class="step-time">08:00</div>
             </div>
-            <div class="timeline-item reveal-side">
-                <div class="time-bubble">09:00</div>
-                <div class="event-card">
-                    <h3>Micul Dejun</h3>
+
+            <div class="timeline-step reveal-up">
+                <div class="step-time">09:00</div>
+                <div class="step-dot"></div>
+                <div class="step-card">
+                    <h3>Micul dejun</h3>
                     <p>O masă sănătoasă pentru energie maximă!</p>
                 </div>
             </div>
-            <div class="timeline-item reveal-side">
-                <div class="time-bubble">13:00</div>
-                <div class="event-card">
-                    <h3>Masa & Relaxare</h3>
-                    <p>Prânzul delicios urmat de o perioadă de liniște sau somn.</p>
+
+            <div class="timeline-step reveal-up">
+                <div class="step-card">
+                    <h3>Masa & relaxare</h3>
+                    <p>Prânzul delicios urmat de o perioadă de liniște.</p>
                 </div>
+                <div class="step-dot"></div>
+                <div class="step-time">13:00</div>
             </div>
-            <div class="timeline-item reveal-side">
-                <div class="time-bubble">16:00</div>
-                <div class="event-card">
-                    <h3>Ateliere Creative</h3>
+
+            <div class="timeline-step reveal-up">
+                <div class="step-time">16:00</div>
+                <div class="step-dot"></div>
+                <div class="step-card">
+                    <h3>Ateliere</h3>
                     <p>Pictură, engleză, dans sau teme pentru școlari.</p>
                 </div>
             </div>
@@ -522,7 +624,7 @@
     </section>
 
     <section class="gallery-section" id="gallery">
-        <h2 class="section-title">Amintiri din Vizuina</h2>
+        <h2 class="section-title">Amintiri din vizuina</h2>
         <div class="gallery-grid">
             <div class="gallery-item reveal-up"><img loading="lazy" decoding="async" src="optimized/gallery/the-girl-writes-with-a-pen-with-her-left-hand-in-a-2026-01-08-01-23-44-utc.webp" alt="Gallery 1"></div>
             <div class="gallery-item reveal-up"><img loading="lazy" decoding="async" src="optimized/gallery/top-view-man-with-his-kids-students-in-holding-ha-2026-01-08-23-30-20-utc.webp" alt="Gallery 2"></div>
@@ -550,16 +652,17 @@
                     <input type="text" placeholder="Numele Părintelui">
                     <input type="tel" placeholder="Telefon">
                     <textarea rows="4" placeholder="Mesajul tău..."></textarea>
-                    <button class="submit-btn">Trimite Mesaj <i class="fas fa-paper-plane"></i></button>
+                    <button class="submit-btn">Trimite mesajul <i class="fas fa-paper-plane"></i></button>
                 </form>
             </div>
         </div>
     </section>
 
     <footer class="footer">
-        <h3><i class="fas fa-paw"></i> Centrul Educațional Hop și Eu</h3>
-        <p>© 2024 Creat cu dragoste pentru copii.</p>
+        <h3><i class="fas fa-paw"></i> Centrul educațional Hop și Eu</h3>
+        <p>© 2026 Creat cu dragoste pentru copii.</p>
         <p style="margin-top: 20px; font-size: 0.9rem;"><a href="https://sky.ro" target="_blank" style="color: var(--carrot-light); text-decoration: none;">Crafted in the clouds by<img src="skyro.png" alt="Sky.ro" style="height: 24px; vertical-align: middle; margin-left: 5px;"></a></p>
+        
     </footer>
 
     <a href="https://wa.me/40720088880" class="floating-whatsapp">
@@ -663,8 +766,8 @@
         gsap.utils.toArray('.reveal-up').forEach(elem => {
             gsap.from(elem, { scrollTrigger: { trigger: elem, start: "top 85%" }, y: 50, opacity: 0, duration: 1 });
         });
-        gsap.utils.toArray('.timeline-item').forEach((elem, i) => {
-            gsap.from(elem, { scrollTrigger: { trigger: elem, start: "top 85%" }, x: i % 2 === 0 ? -50 : 50, opacity: 0, duration: 1 });
+        gsap.utils.toArray('.timeline-step').forEach((elem, i) => {
+            gsap.from(elem, { scrollTrigger: { trigger: elem, start: "top 85%" }, y: 50, opacity: 0, duration: 1 });
         });
 
         // --- 7. PARALLAX ---
